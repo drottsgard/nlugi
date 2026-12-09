@@ -1,0 +1,30 @@
+import { secClient } from "../../clients/sec-client";
+import { mapFilings, type Filing } from "./private/mapFilings";
+
+interface ServiceError {
+  error: {
+    message: string;
+    type: string;
+  };
+}
+
+interface ServiceResult<T> {
+  result: T;
+}
+
+export async function getFilings(ticker: string): Promise<ServiceError | ServiceResult<Filing[]>> {
+  const sec = secClient();
+  const companies = await sec.getCompanyTickers();
+  const company = Object.values(companies).find((entry) => entry.ticker === ticker);
+  if (!company) {
+    return {
+      error: {
+        message: `No company found for ticker ${ticker}`,
+        type: "NOT_FOUND",
+      },
+    };
+  }
+
+  const companySubmissions = await sec.getCompanySubmissions(company.cik_str);
+  return { result: mapFilings(companySubmissions.filings.recent) };
+}
