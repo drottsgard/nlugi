@@ -12,7 +12,10 @@ interface ServiceResult<T> {
   result: T;
 }
 
-export async function getFilings(ticker: string): Promise<ServiceError | ServiceResult<Filing[]>> {
+export async function getFilings(
+  ticker: string,
+  sort?: "filingDate" | "-filingDate",
+): Promise<ServiceError | ServiceResult<Filing[]>> {
   const sec = secClient();
   const companies = await sec.getCompanyTickers();
   const company = Object.values(companies).find((entry) => entry.ticker === ticker);
@@ -26,5 +29,10 @@ export async function getFilings(ticker: string): Promise<ServiceError | Service
   }
 
   const companySubmissions = await sec.getCompanySubmissions(company.cik_str);
-  return { result: mapFilings(companySubmissions.filings.recent) };
+  const filings = mapFilings(companySubmissions.filings.recent);
+  if (sort) {
+    const direction = sort === "-filingDate" ? -1 : 1;
+    filings.sort((a, b) => direction * a.filingDate.localeCompare(b.filingDate));
+  }
+  return { result: filings };
 }

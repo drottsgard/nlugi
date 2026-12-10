@@ -6,10 +6,23 @@ const serviceError = t.Object({
   error: t.Object({ message: t.String(), type: t.String() }),
 });
 
+const filing = t.Object({
+  accessionNumber: t.String(),
+  filingDate: t.String(),
+  reportDate: t.String(),
+  form: t.String(),
+});
+
 export const filings = new Elysia().get(
   "/companies/:ticker/filings",
   async ({ params, query, request, status }) => {
-    const response = await getFilings(params.ticker.toUpperCase());
+    const { sort } = query;
+
+    if (sort !== undefined && sort !== "filingDate" && sort !== "-filingDate") {
+      return status(400, { errors: [{ status: "400", title: "Sort must be filingDate or -filingDate" }] });
+    }
+
+    const response = await getFilings(params.ticker.toUpperCase(), sort);
 
     if ("error" in response) {
       return status(response.error.type === "NOT_FOUND" ? 404 : 500, response);
@@ -21,15 +34,15 @@ export const filings = new Elysia().get(
     params: t.Object({
       ticker: t.String({ minLength: 1 }),
     }),
-    query: paginationQuery,
+    query: t.Object({
+      ...paginationQuery.properties,
+      sort: t.Optional(t.String({
+        description: "Use filingDate for oldest first or -filingDate for newest first.",
+      })),
+    }),
     response: {
       200: t.Object({
-        data: t.Array(t.Object({
-          accessionNumber: t.String(),
-          filingDate: t.String(),
-          reportDate: t.String(),
-          form: t.String(),
-        })),
+        data: t.Array(filing),
         links: t.Object({
           self: t.String(),
           first: t.String(),

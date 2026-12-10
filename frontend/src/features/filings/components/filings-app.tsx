@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useFilingsQueries } from "../queries/use-filings-queries";
+import type { FilingSort } from "../services/filings";
 import styles from "./filings-app.module.css";
 
 export function FilingsApp() {
@@ -36,8 +37,8 @@ export function FilingsApp() {
 function FilingsList({ ticker }: { ticker: string }) {
   const { filingsQuery } = useFilingsQueries();
   const [page, setPage] = useState(1);
-  const query = useQuery(filingsQuery(ticker, page));
-  const [order, setOrder] = useState("newest");
+  const [sort, setSort] = useState<FilingSort>("-filingDate");
+  const query = useQuery(filingsQuery(ticker, page, sort));
 
   if (query.isPending)
     return <p role="status">Loading filings for {ticker}…</p>;
@@ -53,27 +54,24 @@ function FilingsList({ ticker }: { ticker: string }) {
   if (!query.data.filings.length && page === 1)
     return <p>No filings found for {ticker}.</p>;
 
-  const filings = [...query.data.filings].sort((a, b) =>
-    order === "newest"
-      ? b.filingDate.localeCompare(a.filingDate)
-      : a.filingDate.localeCompare(b.filingDate),
-  );
-
   return (
     <section>
       <h2>{ticker} filings</h2>
       <label className={styles.controls}>
-        Sort this page by filing date
+        Sort filings by filing date
         <select
-          value={order}
-          onChange={(event) => setOrder(event.target.value)}
+          value={sort}
+          onChange={(event) => {
+            setSort(event.target.value === "filingDate" ? "filingDate" : "-filingDate");
+            setPage(1);
+          }}
         >
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
+          <option value="-filingDate">Newest first</option>
+          <option value="filingDate">Oldest first</option>
         </select>
       </label>
       <ul className={styles.list}>
-        {filings.map((filing) => (
+        {query.data.filings.map((filing) => (
           <li key={filing.accessionNumber}>
             <strong>Form {filing.form}</strong>
             <span>Filed {filing.filingDate}</span>

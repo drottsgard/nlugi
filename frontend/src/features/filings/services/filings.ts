@@ -1,11 +1,14 @@
 import { createFiling, type Filing } from "./filings.domain";
 import { isFilingsResponseDTO } from "./filings.dto";
 
+export type FilingSort = "filingDate" | "-filingDate";
+
 export async function getFilings(
   ticker: string,
   page: number,
+  sort: FilingSort,
 ): Promise<{ filings: Filing[]; hasPrevious: boolean; hasNext: boolean }> {
-  const params = new URLSearchParams({ "page[number]": String(page) });
+  const params = new URLSearchParams({ "page[number]": String(page), sort });
   const response = await fetch(
     `/companies/${encodeURIComponent(ticker)}/filings?${params}`,
   );
