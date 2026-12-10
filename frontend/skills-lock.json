@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "mantine-ui": {
+      "commit": "cc099a7e3a728a04fc0c603a0dd3b5c1442bce7f",
+      "computedHash": "e0533f3cd6625722e711c23c36128150807884c7ad611c4b8949bf0d882d403b",
+      "skillPath": "skills/mantine-ui/SKILL.md",
+      "source": "mantinedev/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
