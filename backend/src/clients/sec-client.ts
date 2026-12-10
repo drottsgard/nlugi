@@ -32,7 +32,12 @@ export function secClient() {
   async function getCompanyTickers(): Promise<Record<string, CompanyTicker>> {
     const url = new URL("/files/company_tickers.json", "https://www.sec.gov");
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "MyApp contact@example.com",
+        "Accept": "application/json",
+      },
+    });
     if (!response.ok) {
       throw new Error(`SEC company tickers request failed: ${response.status}`);
     }
@@ -45,7 +50,12 @@ export function secClient() {
 
     const url = new URL(`/submissions/CIK${paddedCik}.json`, "https://data.sec.gov");
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "MyApp contact@example.com",
+        "Accept": "application/json",
+      },
+    });
     if (!response.ok) {
       throw new Error(`SEC submissions request for CIK ${cik} failed: ${response.status}`);
     }
