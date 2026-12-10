@@ -1,3 +1,7 @@
+import '@mantine/core/styles.css';
+
+import { MantineProvider } from '@mantine/core';
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { FilingsApp } from "./features/filings/components/filings-app";
@@ -21,6 +25,7 @@ function App() {
   }
 
   return (
+    <MantineProvider>
     <QueryClientProvider client={queryClient}>
       <nav aria-label="Company tools">
         <button type="button" aria-pressed={view === "filings"} onClick={handleShowFilings}>
@@ -32,6 +37,7 @@ function App() {
       </nav>
       {view === "summaries" ? <SummariesApp /> : <FilingsApp />}
     </QueryClientProvider>
+    </MantineProvider>
   );
 }
 
