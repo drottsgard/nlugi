@@ -6,6 +6,7 @@ type CompanyTicker = {
 
 export interface SecRecentFilings {
   accessionNumber: string[];
+  primaryDocument: string[];
   filingDate: string[];
   reportDate: string[];
   form: string[];

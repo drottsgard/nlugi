@@ -8,6 +8,7 @@ const serviceError = t.Object({
 
 const filing = t.Object({
   accessionNumber: t.String(),
+  filingUrl: t.String(),
   filingDate: t.String(),
   reportDate: t.String(),
   form: t.String(),

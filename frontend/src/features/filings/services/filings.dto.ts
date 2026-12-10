@@ -1,5 +1,6 @@
 export interface FilingDTO {
   accessionNumber: string;
+  filingUrl: string;
   filingDate: string;
   reportDate: string;
   form: string;
@@ -16,6 +17,8 @@ function isFilingDTO(value: unknown): value is FilingDTO {
     value !== null &&
     "accessionNumber" in value &&
     typeof value.accessionNumber === "string" &&
+    "filingUrl" in value &&
+    typeof value.filingUrl === "string" &&
     "filingDate" in value &&
     typeof value.filingDate === "string" &&
     "reportDate" in value &&

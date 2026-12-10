@@ -76,7 +76,12 @@ function FilingsList({ ticker }: { ticker: string }) {
             <strong>Form {filing.form}</strong>
             <span>Filed {filing.filingDate}</span>
             <span>Report date: {filing.reportDate || "—"}</span>
-            <span>Accession: {filing.accessionNumber}</span>
+            <span>
+              Accession:{" "}
+              <a href={filing.filingUrl} target="_blank" rel="noopener noreferrer">
+                {filing.accessionNumber}
+              </a>
+            </span>
           </li>
         ))}
       </ul>
