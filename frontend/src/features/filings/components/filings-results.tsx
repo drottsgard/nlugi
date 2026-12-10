@@ -21,7 +21,9 @@ export function FilingsResults({ ticker, form }: FilingsSearch) {
   const query = useQuery(filingsQuery({ ticker, page, sort, form }));
 
   function handleSortChange(event: ChangeEvent<HTMLSelectElement>) {
-    setSort(event.currentTarget.value === "filingDate" ? "filingDate" : "-filingDate");
+    setSort(
+      event.currentTarget.value === "filingDate" ? "filingDate" : "-filingDate",
+    );
     setPage(1);
   }
 
@@ -45,7 +47,9 @@ export function FilingsResults({ ticker, form }: FilingsSearch) {
         Could not load filings for {ticker}: {query.error.message}
         {page > 1 && (
           <Group mt="sm">
-            <Button variant="light" onClick={handleFirstPage}>Back to first page</Button>
+            <Button variant="light" onClick={handleFirstPage}>
+              Back to first page
+            </Button>
           </Group>
         )}
       </Alert>
@@ -57,7 +61,11 @@ export function FilingsResults({ ticker, form }: FilingsSearch) {
     <Stack component="section">
       <Group justify="space-between" align="end">
         <Title order={2}>{ticker} filings</Title>
-        <NativeSelect label="Sort filings by filing date" value={sort} onChange={handleSortChange}>
+        <NativeSelect
+          label="Sort filings by filing date"
+          value={sort}
+          onChange={handleSortChange}
+        >
           <option value="-filingDate">Newest first</option>
           <option value="filingDate">Oldest first</option>
         </NativeSelect>
@@ -71,9 +79,7 @@ export function FilingsResults({ ticker, form }: FilingsSearch) {
         >
           Previous
         </Button>
-        <Text role="status">
-          {`Page ${page}`}
-        </Text>
+        <Text role="status">{`Page ${page}`}</Text>
         <Button
           variant="default"
           disabled={query.isPlaceholderData || !query.data.hasNext}

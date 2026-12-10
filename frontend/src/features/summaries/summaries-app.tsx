@@ -29,10 +29,15 @@ export function SummariesApp() {
         <Stack component="section">
           <Title order={2}>Summaries for {submitted.join(", ")}</Title>
           {query.isFetching && <Text role="status">Loading summaries…</Text>}
-          {query.isError && <Alert color="red" role="alert">{query.error.message}</Alert>}
-          {query.isSuccess && query.data.map((company) => (
-            <CompanySummaryCard key={company.ticker} company={company} />
-          ))}
+          {query.isError && (
+            <Alert color="red" role="alert">
+              {query.error.message}
+            </Alert>
+          )}
+          {query.isSuccess &&
+            query.data.map((company) => (
+              <CompanySummaryCard key={company.ticker} company={company} />
+            ))}
         </Stack>
       )}
     </Stack>

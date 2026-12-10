@@ -56,24 +56,29 @@ input's height.
   it, not a sixth option in the unit select and not a radio group that repeats the units.
 
 ```tsx
-<Switch label="Repeats" {...form.getInputProps('repeats', { type: 'checkbox' })} />
-{repeats && (
-  <NumberInput
-    label="Repeat every"
-    placeholder="1"
-    min={1}
-    max={99}
-    hideControls
-    rightSection={
-      <NativeSelect
-        data={FREQUENCIES}
-        aria-label="Frequency"
-        variant="unstyled"
-        {...form.getInputProps('frequency', { withError: false })}
-      />
-    }
-    rightSectionWidth={92}
-    {...form.getInputProps('interval')}
-  />
-)}
+<Switch
+  label="Repeats"
+  {...form.getInputProps("repeats", { type: "checkbox" })}
+/>;
+{
+  repeats && (
+    <NumberInput
+      label="Repeat every"
+      placeholder="1"
+      min={1}
+      max={99}
+      hideControls
+      rightSection={
+        <NativeSelect
+          data={FREQUENCIES}
+          aria-label="Frequency"
+          variant="unstyled"
+          {...form.getInputProps("frequency", { withError: false })}
+        />
+      }
+      rightSectionWidth={92}
+      {...form.getInputProps("interval")}
+    />
+  );
+}
 ```

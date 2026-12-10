@@ -1,7 +1,9 @@
 import { t } from "elysia";
 
 export const paginationQuery = t.Object({
-  "page[number]": t.Optional(t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER })),
+  "page[number]": t.Optional(
+    t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER }),
+  ),
   "page[size]": t.Optional(t.Integer({ minimum: 1, maximum: 100 })),
 });
 

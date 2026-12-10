@@ -17,7 +17,7 @@
   maxRows={8}
   maxLength={500}
   bottomSection={
-    <Text size="xs" ta="right" c={notes.length >= 500 ? 'red' : undefined}>
+    <Text size="xs" ta="right" c={notes.length >= 500 ? "red" : undefined}>
       {notes.length}/500
     </Text>
   }

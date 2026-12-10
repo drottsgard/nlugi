@@ -6,13 +6,21 @@ export interface FilingsSearch {
   form: string;
 }
 
-export function FilingsSearchForm({ onSearch }: { onSearch: (search: FilingsSearch) => void }) {
+export function FilingsSearchForm({
+  onSearch,
+}: {
+  onSearch: (search: FilingsSearch) => void;
+}) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     onSearch({
-      ticker: String(fields.get("ticker") ?? "").trim().toUpperCase(),
-      form: String(fields.get("form") ?? "").trim().toUpperCase(),
+      ticker: String(fields.get("ticker") ?? "")
+        .trim()
+        .toUpperCase(),
+      form: String(fields.get("form") ?? "")
+        .trim()
+        .toUpperCase(),
     });
   }
 
@@ -26,7 +34,11 @@ export function FilingsSearchForm({ onSearch }: { onSearch: (search: FilingsSear
           required
           pattern=".*\S.*"
         />
-        <TextInput label="Form type (optional)" name="form" placeholder="e.g. 10-K" />
+        <TextInput
+          label="Form type (optional)"
+          name="form"
+          placeholder="e.g. 10-K"
+        />
         <Button type="submit">View filings</Button>
       </Group>
     </form>

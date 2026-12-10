@@ -6,9 +6,20 @@
   apply to that opening only and stay until the next `open()`:
 
 ```tsx
-const modal = useModal({ size: 'lg', fullScreenBelow: 'sm', closeOnClickOutside: false });
+const modal = useModal({
+  size: "lg",
+  fullScreenBelow: "sm",
+  closeOnClickOutside: false,
+});
 
-<Button onClick={() => modal.open({ title: 'Add field', children: <FieldEditor onSave={handleSave} /> })}>
+<Button
+  onClick={() =>
+    modal.open({
+      title: "Add field",
+      children: <FieldEditor onSave={handleSave} />,
+    })
+  }
+>
   Add field
 </Button>;
 ```
@@ -35,15 +46,28 @@ const modal = useModal({ size: 'lg', fullScreenBelow: 'sm', closeOnClickOutside:
 
 ```tsx
 function FieldEditor({ field, isNew, onSave }: FieldEditorProps) {
-  const form = useForm<ModelField>({ initialValues: field, validate: fieldRules });
-  const closeModal = useModalCloseGuard(() => !form.submitting && (!form.isDirty() || confirmDiscard()));
+  const form = useForm<ModelField>({
+    initialValues: field,
+    validate: fieldRules,
+  });
+  const closeModal = useModalCloseGuard(
+    () => !form.submitting && (!form.isDirty() || confirmDiscard()),
+  );
 
   return (
     <form onSubmit={form.onSubmit(onSave)}>
       {/* fields */}
       <Group justify="flex-end" mt="md">
-        <Button variant="default" onClick={closeModal} disabled={form.submitting}>Cancel</Button>
-        <Button type="submit" loading={form.submitting}>{isNew ? 'Add field' : 'Save changes'}</Button>
+        <Button
+          variant="default"
+          onClick={closeModal}
+          disabled={form.submitting}
+        >
+          Cancel
+        </Button>
+        <Button type="submit" loading={form.submitting}>
+          {isNew ? "Add field" : "Save changes"}
+        </Button>
       </Group>
     </form>
   );
@@ -56,30 +80,43 @@ function FieldEditor({ field, isNew, onSave }: FieldEditorProps) {
   with its own id:
 
 ```tsx
-const modal = useModal({ size: 'lg', closeOnClickOutside: false });
+const modal = useModal({ size: "lg", closeOnClickOutside: false });
 
 const handleSave = (field: ModelField) => {
-  const index = form.getValues().fields.findIndex((item) => item.id === field.id);
-  index === -1 ? form.insertListItem('fields', field) : form.replaceListItem('fields', index, field);
+  const index = form
+    .getValues()
+    .fields.findIndex((item) => item.id === field.id);
+  index === -1
+    ? form.insertListItem("fields", field)
+    : form.replaceListItem("fields", index, field);
   modal.close();
 };
 
 const openEditor = (field: ModelField | null) => {
   modal.open({
-    title: field ? 'Edit field' : 'Add field',
-    children: <FieldEditor field={field ?? createField()} isNew={!field} onSave={handleSave} />,
+    title: field ? "Edit field" : "Add field",
+    children: (
+      <FieldEditor
+        field={field ?? createField()}
+        isNew={!field}
+        onSave={handleSave}
+      />
+    ),
   });
 };
 
-<Button variant="default" onClick={() => openEditor(null)}>Add field</Button>;
+<Button variant="default" onClick={() => openEditor(null)}>
+  Add field
+</Button>;
 <FieldRow onEdit={() => openEditor(field)} />;
 ```
 
-  Handlers passed through `open()` are captured by the render that handled the click. They
-  update through `form` list handlers and `form.getValues()`, or through functional
-  `setItems((current) => …)`, never through the `items` variable of that render. Do not keep
-  the "current item" in state, a `key` counter or an empty item object in the list component;
-  with an inline `<Modal>` (9.x), `key={item.id}` on the content does the remount instead.
+Handlers passed through `open()` are captured by the render that handled the click. They
+update through `form` list handlers and `form.getValues()`, or through functional
+`setItems((current) => …)`, never through the `items` variable of that render. Do not keep
+the "current item" in state, a `key` counter or an empty item object in the list component;
+with an inline `<Modal>` (9.x), `key={item.id}` on the content does the remount instead.
+
 - Loading an item on open: the editor receives the id, fetches in an effect and calls
   `form.initialize(record)`; inputs are `readOnly` until `form.initialized`. Saving: the Save
   button is `loading={form.submitting}`, Cancel is disabled, a failed request is an

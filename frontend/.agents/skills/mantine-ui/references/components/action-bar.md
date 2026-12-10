@@ -22,16 +22,24 @@ bar for all of them, not a Save/Cancel row under every section:
 ```tsx
 const dirtyForms = forms.filter((form) => form.useDirty());
 
-<ActionBar opened={dirtyForms.length > 0} shadow="md" aria-label="Unsaved changes actions">
+<ActionBar
+  opened={dirtyForms.length > 0}
+  shadow="md"
+  aria-label="Unsaved changes actions"
+>
   <Text size="sm">You have unsaved changes</Text>
   <ActionBar.Divider />
-  <Button variant="default" size="compact-sm" onClick={() => dirtyForms.forEach((form) => form.reset())}>
+  <Button
+    variant="default"
+    size="compact-sm"
+    onClick={() => dirtyForms.forEach((form) => form.reset())}
+  >
     Cancel
   </Button>
   <Button size="compact-sm" loading={saving} onClick={saveDirtyForms}>
     Save
   </Button>
-</ActionBar>
+</ActionBar>;
 ```
 
 ## Selection

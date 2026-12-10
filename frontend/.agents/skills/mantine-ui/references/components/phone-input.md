@@ -10,5 +10,10 @@
 - `placeholder="Phone"` like any input; the label is `Phone`, not `Phone number (+country code)`.
 
 ```tsx
-<PhoneInput label="Phone" placeholder="Phone" defaultCountry="us" {...form.getInputProps('phone')} />
+<PhoneInput
+  label="Phone"
+  placeholder="Phone"
+  defaultCountry="us"
+  {...form.getInputProps("phone")}
+/>
 ```

@@ -6,7 +6,7 @@ export interface Filing {
   filingDate: string;
   reportDate: string;
   form: string;
-};
+}
 
 export function mapFilings(recent: SecRecentFilings, cik: number): Filing[] {
   return recent.accessionNumber.map((accessionNumber, index) => ({

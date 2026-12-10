@@ -15,7 +15,11 @@ export async function getFilings({
   page,
   sort,
   form,
-}: FilingsParams): Promise<{ filings: Filing[]; hasPrevious: boolean; hasNext: boolean }> {
+}: FilingsParams): Promise<{
+  filings: Filing[];
+  hasPrevious: boolean;
+  hasNext: boolean;
+}> {
   const params = new URLSearchParams({ "page[number]": String(page), sort });
   if (form) params.set("filter[form]", form);
   const response = await fetch(

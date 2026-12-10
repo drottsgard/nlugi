@@ -1,7 +1,10 @@
 {
   "name": "nlugi",
   "private": true,
-  "workspaces": ["frontend", "backend"],
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
     "dev": "bun run --filter '*' dev"
   }

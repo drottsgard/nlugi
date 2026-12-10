@@ -21,12 +21,12 @@ status. It is not a button; put actions in `ActionIcon`.
 
 ```tsx
 const FIELD_TYPES = [
-  { value: 'text', label: 'Text', icon: IconAlignLeft, color: 'blue' },
-  { value: 'boolean', label: 'Boolean', icon: IconToggleLeft, color: 'teal' },
-  { value: 'reference', label: 'Reference', icon: IconLink, color: 'grape' },
+  { value: "text", label: "Text", icon: IconAlignLeft, color: "blue" },
+  { value: "boolean", label: "Boolean", icon: IconToggleLeft, color: "teal" },
+  { value: "reference", label: "Reference", icon: IconLink, color: "grape" },
 ];
 
 <ThemeIcon variant="default" size="lg" aria-hidden>
   <type.icon size={18} color={`var(--mantine-color-${type.color}-text)`} />
-</ThemeIcon>
+</ThemeIcon>;
 ```

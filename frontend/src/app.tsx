@@ -1,7 +1,7 @@
-import '@mantine/core/styles.css';
-import '@mantine/charts/styles.css';
+import "@mantine/core/styles.css";
+import "@mantine/charts/styles.css";
 
-import { Button, createTheme, Group, MantineProvider } from '@mantine/core';
+import { Button, createTheme, Group, MantineProvider } from "@mantine/core";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
@@ -29,7 +29,12 @@ function App() {
   return (
     <MantineProvider theme={theme} forceColorScheme="light">
       <QueryClientProvider client={queryClient}>
-        <Group component="nav" aria-label="Company tools" gap="xs" p={{ base: "md", sm: "xl" }}>
+        <Group
+          component="nav"
+          aria-label="Company tools"
+          gap="xs"
+          p={{ base: "md", sm: "xl" }}
+        >
           <Button
             type="button"
             variant={view === "filings" ? "filled" : "light"}

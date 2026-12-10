@@ -9,9 +9,9 @@
   unlabeled inputs, see [inputs](inputs.md#rows-of-unlabeled-inputs). Rows whose fields differ
   by type (actions, positions with their own field sets) or need more than one line are blocks:
   a header row (small medium-weight title `<Text size="sm" className={classes.title}>Position 1
-  </Text>` on the left, the remove `ActionIcon` on the right) above labeled inputs, rows
+</Text>` on the left, the remove `ActionIcon` on the right) above labeled inputs, rows
   separated by `Divider` or the form gap. A block is plain by default; `Paper withBorder
-  p="md"` cards only when the page shows other content next to the form. One style for all rows
+p="md"` cards only when the page shows other content next to the form. One style for all rows
   of a list.
 - Single-line read-only rows (a field of a model, a member, a file) are `Paper withBorder p="sm"` with
   one `Group gap="sm" wrap="nowrap"`: drag handle, category `ThemeIcon`, two-line texts
@@ -41,14 +41,22 @@
 // A row whose fields differ by type, as a plain block: a header row and labeled inputs
 <div>
   <Group justify="space-between" mb="sm">
-    <Text size="sm" className={classes.title}>Position {index + 1}</Text>
-    <ActionIcon variant="default" size="lg" aria-label={`Remove position ${index + 1}`}>
+    <Text size="sm" className={classes.title}>
+      Position {index + 1}
+    </Text>
+    <ActionIcon
+      variant="default"
+      size="lg"
+      aria-label={`Remove position ${index + 1}`}
+    >
       <IconTrash size={18} color="var(--mantine-color-red-text)" />
     </ActionIcon>
   </Group>
   <SimpleGrid cols={{ base: 1, sm: 2 }}>…inputs…</SimpleGrid>
-</div>
-{index < positions.length - 1 && <Divider />}
+</div>;
+{
+  index < positions.length - 1 && <Divider />;
+}
 ```
 
 ## Danger zones and destructive areas

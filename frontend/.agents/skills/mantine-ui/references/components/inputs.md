@@ -2,23 +2,23 @@
 
 Pick the component made for the data. A plain `TextInput` is for free text only.
 
-| Data | Component |
-| --- | --- |
-| Free text, names, titles, URLs | `TextInput` (`type="email"`, `type="url"` where it applies) |
-| Long text | `Textarea` — see [textarea](textarea.md) |
-| Formatted text | `RichTextEditor` — see [rich-text-editor](rich-text-editor.md) |
-| Numbers, amounts, counts | `NumberInput` — see [number-input](number-input.md) |
-| Phone number | `PhoneInput` — see [phone-input](phone-input.md) |
-| Date, date range | `DateInput` (typed), `DatePickerInput` (picked), `type="range"` for a period — see [date-pickers](date-pickers.md) |
-| Year, month, period of years or months | `YearPickerInput`, `MonthPickerInput`, with `type="range"` for a period |
-| Time | `TimeInput` |
-| One of a few options (2–5) | `Radio.Group` (vertical) or `SegmentedControl` — see [radio](radio.md) |
-| One of many options | `Select`, `searchable` above ~15 options; `Autocomplete` when free text is also allowed — see [select](select.md) |
-| Several options | `MultiSelect`, `Checkbox.Group`, `TagsInput` for free-form tags |
-| Code, PIN, OTP | `PinInput` |
-| Formatted string (card number, IBAN, postal code) | `MaskInput` |
-| Password | `PasswordInput` |
-| Yes/no | `Switch` for settings that apply immediately, `Checkbox` for form consent and options |
+| Data                                              | Component                                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Free text, names, titles, URLs                    | `TextInput` (`type="email"`, `type="url"` where it applies)                                                        |
+| Long text                                         | `Textarea` — see [textarea](textarea.md)                                                                           |
+| Formatted text                                    | `RichTextEditor` — see [rich-text-editor](rich-text-editor.md)                                                     |
+| Numbers, amounts, counts                          | `NumberInput` — see [number-input](number-input.md)                                                                |
+| Phone number                                      | `PhoneInput` — see [phone-input](phone-input.md)                                                                   |
+| Date, date range                                  | `DateInput` (typed), `DatePickerInput` (picked), `type="range"` for a period — see [date-pickers](date-pickers.md) |
+| Year, month, period of years or months            | `YearPickerInput`, `MonthPickerInput`, with `type="range"` for a period                                            |
+| Time                                              | `TimeInput`                                                                                                        |
+| One of a few options (2–5)                        | `Radio.Group` (vertical) or `SegmentedControl` — see [radio](radio.md)                                             |
+| One of many options                               | `Select`, `searchable` above ~15 options; `Autocomplete` when free text is also allowed — see [select](select.md)  |
+| Several options                                   | `MultiSelect`, `Checkbox.Group`, `TagsInput` for free-form tags                                                    |
+| Code, PIN, OTP                                    | `PinInput`                                                                                                         |
+| Formatted string (card number, IBAN, postal code) | `MaskInput`                                                                                                        |
+| Password                                          | `PasswordInput`                                                                                                    |
+| Yes/no                                            | `Switch` for settings that apply immediately, `Checkbox` for form consent and options                              |
 
 Rules:
 
@@ -40,7 +40,7 @@ Rules:
   `rightSectionWidth` for the count) and `bottomSection` on `Textarea`, not text below the field.
   Keep the counter subscribed to the current value. See [textarea](textarea.md) for an example.
 - **Defaults only when nearly everyone keeps them.** A setting gets its sensible default (`Does
-  not repeat`, the browser timezone, `en-US` when the product is English-first); a question
+not repeat`, the browser timezone, `en-US` when the product is English-first); a question
   starts empty (no preselected plan, country, reason or rating), and a required question is
   never preselected, because an unchanged default is indistinguishable from an answer. Where
   "none" is a real answer, it is an explicit option.
@@ -64,8 +64,15 @@ the same line as the label. Set `withBlockChildren` on every `Input.Wrapper` who
 an input:
 
 ```tsx
-<Input.Wrapper label="Display" error={form.errors.textDisplay} withBlockChildren>
-  <SegmentedControl data={DISPLAY_OPTIONS} {...form.getInputProps('textDisplay', { withError: false })} />
+<Input.Wrapper
+  label="Display"
+  error={form.errors.textDisplay}
+  withBlockChildren
+>
+  <SegmentedControl
+    data={DISPLAY_OPTIONS}
+    {...form.getInputProps("textDisplay", { withError: false })}
+  />
 </Input.Wrapper>
 ```
 
@@ -102,14 +109,23 @@ variable. Keep the checked track's `--switch-color` and its thumb legible.
 <Checkbox.Group value={selected} onChange={setSelected} aria-label="Entries">
   <Stack gap="xs">
     {entries.map((entry) => (
-      <Checkbox.Card key={entry.key} value={entry.key} className={classes.card} aria-label={`${entry.key} (${entry.title})`}>
+      <Checkbox.Card
+        key={entry.key}
+        value={entry.key}
+        className={classes.card}
+        aria-label={`${entry.key} (${entry.title})`}
+      >
         <Group wrap="nowrap" gap="sm">
           <Checkbox.Indicator />
           <div className={classes.texts}>
-            <Text size="sm" className={classes.key}>{entry.key}</Text>
+            <Text size="sm" className={classes.key}>
+              {entry.key}
+            </Text>
             <Text size="xs">{entry.title}</Text>
           </div>
-          <Badge variant="default" size="sm">{entry.model}</Badge>
+          <Badge variant="default" size="sm">
+            {entry.model}
+          </Badge>
         </Group>
       </Checkbox.Card>
     ))}
@@ -149,17 +165,29 @@ an input.
   `Checkbox.Card` / `Radio.Card` rows and Cancel + confirm buttons at the end.
 
 ```tsx
-<PillsInput label={label} error={error} pointer onClick={open} rightSection={<Combobox.Chevron error={error} />} rightSectionPointerEvents="none">
+<PillsInput
+  label={label}
+  error={error}
+  pointer
+  onClick={open}
+  rightSection={<Combobox.Chevron error={error} />}
+  rightSectionPointerEvents="none"
+>
   <Pill.Group>
     {selected.map((key) => (
-      <Pill key={key} withRemoveButton removeButtonProps={{ 'aria-label': `Remove ${key}` }} onRemove={() => remove(key)}>
+      <Pill
+        key={key}
+        withRemoveButton
+        removeButtonProps={{ "aria-label": `Remove ${key}` }}
+        onRemove={() => remove(key)}
+      >
         {key}
       </Pill>
     ))}
     <PillsInput.Field
       readOnly
       pointer
-      placeholder={selected.length === 0 ? 'Select entries' : undefined}
+      placeholder={selected.length === 0 ? "Select entries" : undefined}
       aria-haspopup="dialog"
       data-path={dataPath}
       onKeyDown={handleKeyDown}
@@ -199,7 +227,7 @@ attendees) shows what was collected inside the input, as compactly as the input 
   placeholder="Pick dates to skip"
   minDate={start}
   excludeDate={(date) => !isInSeries(rule, date)}
-  {...form.getInputProps('exceptions')}
+  {...form.getInputProps("exceptions")}
 />
 ```
 
@@ -221,10 +249,12 @@ stack in one wrapper:
   inputContainer={(children) => (
     <Group align="flex-end" wrap="nowrap">
       <div className={classes.field}>{children}</div>
-      <Button type="submit" variant="default">Transfer ownership</Button>
+      <Button type="submit" variant="default">
+        Transfer ownership
+      </Button>
     </Group>
   )}
-  {...form.getInputProps('memberId')}
+  {...form.getInputProps("memberId")}
 />
 ```
 
@@ -257,7 +287,7 @@ carry a label on every input without doubling its height. Two tools replace the 
   placeholders for the empty state. Keep the caption-to-input gap small: avoid stacking a list
   gap on top of caption and row padding.
 - A sentence around a select that changes the meaning of the list: `Match [all ▾] of the
-  following conditions`, `Repeat every [2] [weeks ▾]`. The select is inline, its `aria-label` is
+following conditions`, `Repeat every [2] [weeks ▾]`. The select is inline, its `aria-label` is
   the sentence's subject, and no separate toggle sits above the list.
 
 Row controls share one size (`size="input-sm"` icons next to `sm` inputs); the drag handle is the

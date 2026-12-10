@@ -4,7 +4,7 @@
 
 - Minimum height `mih={140}` for a single file, `mih={180}` for several; the inner content is
   centered: an upload icon (`28`–`32`px) above a title line (`Drag an image here or click to
-  select`) and a smaller hint line (`PNG or JPEG, up to 5 MB`, `One file`). Never a one-line
+select`) and a smaller hint line (`PNG or JPEG, up to 5 MB`, `One file`). Never a one-line
   strip with the text beside the icon.
 - `accept` and `maxFiles` from the field's options; `maxSize` when the product has a limit, named
   in the hint line.
@@ -24,8 +24,19 @@
 - Rejected files (`onReject`) show why: `File type must be an image`.
 
 ```tsx
-<Input.Wrapper label="Cover image" description="Displayed above the title" error={error} withAsterisk withBlockChildren>
-  <Dropzone accept={IMAGE_MIME_TYPE} maxFiles={1} mih={140} onDrop={([file]) => onChange(file)}>
+<Input.Wrapper
+  label="Cover image"
+  description="Displayed above the title"
+  error={error}
+  withAsterisk
+  withBlockChildren
+>
+  <Dropzone
+    accept={IMAGE_MIME_TYPE}
+    maxFiles={1}
+    mih={140}
+    onDrop={([file]) => onChange(file)}
+  >
     <Stack align="center" gap={4} justify="center" mih={140}>
       <IconUpload size={32} />
       <Text size="sm">Drag an image here or click to select</Text>

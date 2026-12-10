@@ -13,7 +13,7 @@
   not exist; build the same with one section per segment, `sectionGap` and
   `rootColor="transparent"`.
 - Give the ring an `aria-label` that says what it measures and the value in words (`Daily goal:
-  8 of 15 minutes`).
+8 of 15 minutes`).
 - Keep `thickness` at about a tenth of `size`; a thicker ring leaves no room for the value.
 
 ```tsx
@@ -23,7 +23,7 @@
     size={96}
     thickness={10}
     segments={15}
-    sections={[{ value: (8 / 15) * 100, color: 'orange' }]}
+    sections={[{ value: (8 / 15) * 100, color: "orange" }]}
     label={<Text className={classes.ringValue}>8</Text>}
   />
   <div>

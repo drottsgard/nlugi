@@ -4,7 +4,7 @@
 
 - A `Radio.Group` or `Checkbox.Group` with more than two options is a vertical `Stack gap="xs"`; the same for a row of `Switch`es. A row of three or
   more radios reads as a sentence the eye has to parse (`Does not repeat  Daily  Weekly  Monthly
-  Yearly`) and wraps unpredictably on narrow screens.
+Yearly`) and wraps unpredictably on narrow screens.
 - A stacked group never shares a `SimpleGrid` row with a single input: it is two to three
   inputs tall, and the row's other column hangs at the top next to an empty space. Give it a
   row of its own or pair it with another stacked group.
@@ -16,7 +16,7 @@
 - A row is for exactly two options (`Yes / No`, `Personal / Company`). Weekdays, permissions, categories: seven or five checkboxes in a row read as a sentence and wrap; stack them, or use `Chip.Group multiple` when the options are one short word each and a horizontal row is the point (weekday pickers).
 - When the options are short words and there are 2 to 5 of them, `SegmentedControl` is the
   compact horizontal alternative (`fullWidth` under a label, inside `Input.Wrapper
-  withBlockChildren`).
+withBlockChildren`).
 - When a mode selector has several options and each choice configures different fields (for
   example, `Repeat: Does not repeat / Daily / Weekly / Monthly / Yearly`), a `Select` keeps the
   control compact and leaves room for its dependent fields. Do not turn these options into a
@@ -28,7 +28,7 @@
   [inputs](inputs.md#lists-of-checkboxes-radios-and-switches).
 
 ```tsx
-<Radio.Group label="Repeat" withBlockChildren {...form.getInputProps('repeat')}>
+<Radio.Group label="Repeat" withBlockChildren {...form.getInputProps("repeat")}>
   <Stack gap="xs">
     {REPEAT_OPTIONS.map((option) => (
       <Radio key={option.value} value={option.value} label={option.label} />
@@ -56,8 +56,14 @@ as every other field, nothing tells the user that `Repeat every` is part of `Rep
 
 ```tsx
 <Stack gap="xs">
-  <Radio.Group label="Ends" {...form.getInputProps('ends')}>…</Radio.Group>
-  {ends === 'after' && <NumberInput label="Occurrences" {...form.getInputProps('count')} />}
-  {ends === 'on' && <DatePickerInput label="End date" {...form.getInputProps('until')} />}
+  <Radio.Group label="Ends" {...form.getInputProps("ends")}>
+    …
+  </Radio.Group>
+  {ends === "after" && (
+    <NumberInput label="Occurrences" {...form.getInputProps("count")} />
+  )}
+  {ends === "on" && (
+    <DatePickerInput label="End date" {...form.getInputProps("until")} />
+  )}
 </Stack>
 ```

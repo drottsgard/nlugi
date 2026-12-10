@@ -15,5 +15,8 @@ briefly and then dismissed, so it carries only a short or medium-length message.
   the raw error.
 
 ```tsx
-notifications.show({ title: 'Entry created', message: `${entry.key} · ${model.name}` });
+notifications.show({
+  title: "Entry created",
+  message: `${entry.key} · ${model.name}`,
+});
 ```

@@ -28,16 +28,21 @@
   `Ok`.
 - **Buttons never shrink.** In a row with text (`Delete organization` with its explanation on
   the left, the button on the right) the text block takes the remaining space (`flex: 1;
-  min-width: 0`) and the button keeps its intrinsic width: `Group wrap="nowrap"
-  preventGrowOverflow={false}` or a class with `flex-shrink: 0` on the button. A button whose
+min-width: 0`) and the button keeps its intrinsic width: `Group wrap="nowrap"
+preventGrowOverflow={false}` or a class with `flex-shrink: 0` on the button. A button whose
   label is clipped or wraps mid-word is a layout bug.
 
 ```tsx
 <Group justify="space-between" mt="xl">
-  <Button variant="default" onClick={prevStep}>Back</Button>
-  <Button type="submit" loading={form.submitting}>Submit application</Button>
+  <Button variant="default" onClick={prevStep}>
+    Back
+  </Button>
+  <Button type="submit" loading={form.submitting}>
+    Submit application
+  </Button>
 </Group>
 ```
+
 - **One kind of remove per level.** Items in a list remove themselves with the trash
   `ActionIcon` at the end of their row; the container (a group of rows, a section, a card) is
   removed with a text button (`Remove group`, `variant="default"`) in its header. Two identical

@@ -1,7 +1,13 @@
 import { Anchor, Table } from "@mantine/core";
 import type { Filing } from "../services/filings.domain";
 
-export function FilingsTable({ ticker, filings }: { ticker: string; filings: Filing[] }) {
+export function FilingsTable({
+  ticker,
+  filings,
+}: {
+  ticker: string;
+  filings: Filing[];
+}) {
   return (
     <Table.ScrollContainer minWidth={560}>
       <Table aria-label={`${ticker} filings`} striped>
@@ -20,7 +26,11 @@ export function FilingsTable({ ticker, filings }: { ticker: string; filings: Fil
               <Table.Td>{filing.filingDate}</Table.Td>
               <Table.Td>{filing.reportDate || "—"}</Table.Td>
               <Table.Td>
-                <Anchor href={filing.filingUrl} target="_blank" rel="noopener noreferrer">
+                <Anchor
+                  href={filing.filingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {filing.accessionNumber}
                 </Anchor>
               </Table.Td>

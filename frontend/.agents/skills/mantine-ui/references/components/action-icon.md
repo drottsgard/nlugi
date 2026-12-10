@@ -33,7 +33,10 @@
       <Input.ClearButton
         aria-label="Remove condition 1"
         onMouseDown={(event) => event.preventDefault()}
-        onClick={(event) => { event.stopPropagation(); removeCondition(); }}
+        onClick={(event) => {
+          event.stopPropagation();
+          removeCondition();
+        }}
       />
     }
   />
@@ -46,10 +49,20 @@
 
 ```tsx
 <Group gap={6} wrap="nowrap">
-  <ActionIcon variant="default" size="lg" aria-label={`Edit field ${field.label}`} onClick={onEdit}>
+  <ActionIcon
+    variant="default"
+    size="lg"
+    aria-label={`Edit field ${field.label}`}
+    onClick={onEdit}
+  >
     <IconPencil size={18} />
   </ActionIcon>
-  <ActionIcon variant="default" size="lg" aria-label={`Remove field ${field.label}`} onClick={onRemove}>
+  <ActionIcon
+    variant="default"
+    size="lg"
+    aria-label={`Remove field ${field.label}`}
+    onClick={onRemove}
+  >
     <IconTrash size={18} color="var(--mantine-color-red-text)" />
   </ActionIcon>
 </Group>

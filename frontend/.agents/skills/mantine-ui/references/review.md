@@ -44,7 +44,7 @@ and review them again. Stop when a pass finds nothing.
    step. Neighboring boxes have the same border color.
 4. **Hierarchy holds.** Page title > section titles > dialog titles > field labels > body text
    > secondary text. No label is heavier than the title above it (a regular-weight `Modal`
-   title over semibold labels). Text inside a ring, a badge or a tile fits inside it.
+   > title over semibold labels). Text inside a ring, a badge or a tile fits inside it.
 5. **Dark scheme keeps emphasis.** Every element highlighted in the light scheme still stands
    out in the dark one; nothing turns black on dark, loses its border or sinks below the page.
 6. **Light scheme is white.** No gray page or region backgrounds, no yellow text or icons.

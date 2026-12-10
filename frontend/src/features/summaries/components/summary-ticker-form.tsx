@@ -6,7 +6,10 @@ interface SummaryTickerFormProps {
   loadingTickers?: string[];
 }
 
-export function SummaryTickerForm({ onView, loadingTickers }: SummaryTickerFormProps) {
+export function SummaryTickerForm({
+  onView,
+  loadingTickers,
+}: SummaryTickerFormProps) {
   const [input, setInput] = useState("");
   const [tickers, setTickers] = useState<string[]>([]);
   const ticker = input.trim().toUpperCase();
@@ -23,9 +26,15 @@ export function SummaryTickerForm({ onView, loadingTickers }: SummaryTickerFormP
     <Stack align="flex-start">
       <form onSubmit={handleAdd}>
         <Group align="end">
-          <TextInput label="Company ticker" value={input} placeholder="e.g. SPOT"
-            onChange={(event) => setInput(event.currentTarget.value)} />
-          <Button type="submit" variant="light" disabled={!canAdd}>Add ticker</Button>
+          <TextInput
+            label="Company ticker"
+            value={input}
+            placeholder="e.g. SPOT"
+            onChange={(event) => setInput(event.currentTarget.value)}
+          />
+          <Button type="submit" variant="light" disabled={!canAdd}>
+            Add ticker
+          </Button>
         </Group>
       </form>
       {tickers.length > 0 && (
@@ -37,14 +46,19 @@ export function SummaryTickerForm({ onView, loadingTickers }: SummaryTickerFormP
               variant="light"
               radius="xl"
               aria-label={`Remove ${symbol}`}
-              onClick={() => setTickers(tickers.filter((item) => item !== symbol))}
+              onClick={() =>
+                setTickers(tickers.filter((item) => item !== symbol))
+              }
             >
               {symbol} ×
             </Button>
           ))}
         </Group>
       )}
-      <Button disabled={!tickers.length || loadingTickers === tickers} onClick={() => onView(tickers)}>
+      <Button
+        disabled={!tickers.length || loadingTickers === tickers}
+        onClick={() => onView(tickers)}
+      >
         View summaries
       </Button>
     </Stack>

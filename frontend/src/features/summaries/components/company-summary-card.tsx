@@ -10,21 +10,35 @@ export function CompanySummaryCard({ company }: { company: CompanySummary }) {
   return (
     <Card component="article" withBorder p="lg">
       <Title order={3}>{ticker}</Title>
-      <Text size="sm" c="dimmed" mb="md">Filing activity in the last 12 months</Text>
+      <Text size="sm" c="dimmed" mb="md">
+        Filing activity in the last 12 months
+      </Text>
       <Grid align="center">
         <Grid.Col span={{ base: 12, sm: 4 }}>
           <Stack component="dl" m={0}>
             <Box>
-              <Text component="dt" size="sm" c="dimmed">Total filings</Text>
-              <Text component="dd" m={0} fw={600}>{totalFilings}</Text>
+              <Text component="dt" size="sm" c="dimmed">
+                Total filings
+              </Text>
+              <Text component="dd" m={0} fw={600}>
+                {totalFilings}
+              </Text>
             </Box>
             <Box>
-              <Text component="dt" size="sm" c="dimmed">Unique forms</Text>
-              <Text component="dd" m={0} fw={600}>{forms.length}</Text>
+              <Text component="dt" size="sm" c="dimmed">
+                Unique forms
+              </Text>
+              <Text component="dd" m={0} fw={600}>
+                {forms.length}
+              </Text>
             </Box>
             <Box>
-              <Text component="dt" size="sm" c="dimmed">Latest 10-K report date</Text>
-              <Text component="dd" m={0} fw={600}>{last10KReportDate?.slice(0, 10) ?? "Unavailable"}</Text>
+              <Text component="dt" size="sm" c="dimmed">
+                Latest 10-K report date
+              </Text>
+              <Text component="dd" m={0} fw={600}>
+                {last10KReportDate?.slice(0, 10) ?? "Unavailable"}
+              </Text>
             </Box>
           </Stack>
         </Grid.Col>

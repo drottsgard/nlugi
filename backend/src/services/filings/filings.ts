@@ -16,7 +16,9 @@ export async function getCompanyFilings(
   ticker: string,
 ): Promise<ServiceResponse<Filing[]>> {
   const companies = await sec.getCompanyTickers();
-  const company = Object.values(companies).find((entry) => entry.ticker === ticker);
+  const company = Object.values(companies).find(
+    (entry) => entry.ticker === ticker,
+  );
   if (!company) {
     return {
       error: {
@@ -41,11 +43,15 @@ export async function getFilings(
   let filings = response.result;
   if (form !== undefined) {
     const formType = form.toUpperCase();
-    filings = filings.filter((filing) => filing.form.toUpperCase() === formType);
+    filings = filings.filter(
+      (filing) => filing.form.toUpperCase() === formType,
+    );
   }
   if (sort) {
     const direction = sort === "-filingDate" ? -1 : 1;
-    filings.sort((a, b) => direction * a.filingDate.localeCompare(b.filingDate));
+    filings.sort(
+      (a, b) => direction * a.filingDate.localeCompare(b.filingDate),
+    );
   }
   return { result: filings };
 }
@@ -56,7 +62,9 @@ interface CompanySummary {
   forms: { form: string; amount: number }[];
 }
 
-export async function getSummary(tickers: string[]): Promise<ServiceResponse<CompanySummary[]>> {
+export async function getSummary(
+  tickers: string[],
+): Promise<ServiceResponse<CompanySummary[]>> {
   const today = new Date();
   const cutoff = new Date(today);
   cutoff.setUTCFullYear(today.getUTCFullYear() - 1);
@@ -72,7 +80,11 @@ export async function getSummary(tickers: string[]): Promise<ServiceResponse<Com
     let last10KReportDate: string | null = null;
     const counts = new Map<string, number>();
     for (const { filingDate, reportDate, form } of response.result) {
-      if (form === "10-K" && reportDate && (last10KReportDate === null || reportDate > last10KReportDate)) {
+      if (
+        form === "10-K" &&
+        reportDate &&
+        (last10KReportDate === null || reportDate > last10KReportDate)
+      ) {
         last10KReportDate = reportDate;
       }
 
@@ -83,7 +95,10 @@ export async function getSummary(tickers: string[]): Promise<ServiceResponse<Com
 
     result.push({
       ticker,
-      last10KReportDate: last10KReportDate === null ? null : new Date(last10KReportDate).toISOString(),
+      last10KReportDate:
+        last10KReportDate === null
+          ? null
+          : new Date(last10KReportDate).toISOString(),
       forms: Array.from(counts, ([form, amount]) => ({ form, amount })),
     });
   }
