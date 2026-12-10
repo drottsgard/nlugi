@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { FilingsApp } from "./features/filings/components/FilingsApp";
+import { FilingsApp } from "./features/filings/components/filings-app";
 
 const FIVE_MINUTES_MS = 30000;
 

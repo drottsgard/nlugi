@@ -1,5 +1,5 @@
 import { secClient } from "../../clients/sec-client";
-import { mapFilings, type Filing } from "./private/mapFilings";
+import { mapFilings, type Filing } from "./private/map-filings";
 
 interface ServiceError {
   error: {

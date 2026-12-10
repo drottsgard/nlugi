@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useFilingsQueries } from "../queries/use-filings-queries";
-import styles from "./FilingsApp.module.css";
+import styles from "./filings-app.module.css";
 
 export function FilingsApp() {
   const [ticker, setTicker] = useState("");

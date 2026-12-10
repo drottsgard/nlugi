@@ -1,6 +1,6 @@
 import { Elysia, t } from "elysia";
 import { paginate, paginationQuery } from "../pagination";
-import { getFilings } from "../services/filings/getFilings";
+import { getFilings } from "../services/filings/get-filings";
 
 const serviceError = t.Object({
   error: t.Object({ message: t.String(), type: t.String() }),
