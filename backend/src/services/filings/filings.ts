@@ -69,24 +69,16 @@ export async function getSummary(tickers: string[]): Promise<ServiceResponse<Com
     const response = await getCompanyFilings(ticker);
     if ("error" in response) return response;
 
-    const filingsFromLastYear = response.result.filter(
-      ({ filingDate }) => filingDate >= start && filingDate <= end,
-    );
-
     let last10KReportDate: string | null = null;
-    for (const { reportDate, form } of filingsFromLastYear) {
-      const isDatedAnnualReport = form === "10-K" && Boolean(reportDate);
-      if (!isDatedAnnualReport) continue;
-
-      const isLatestReportDate = last10KReportDate === null || reportDate > last10KReportDate;
-      if (isLatestReportDate) {
+    const counts = new Map<string, number>();
+    for (const { filingDate, reportDate, form } of response.result) {
+      if (form === "10-K" && reportDate && (last10KReportDate === null || reportDate > last10KReportDate)) {
         last10KReportDate = reportDate;
       }
-    }
 
-    const counts = new Map<string, number>();
-    for (const { form } of filingsFromLastYear) {
-      counts.set(form, (counts.get(form) ?? 0) + 1);
+      if (filingDate >= start && filingDate <= end) {
+        counts.set(form, (counts.get(form) ?? 0) + 1);
+      }
     }
 
     result.push({

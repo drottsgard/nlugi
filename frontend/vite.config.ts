@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/companies": "http://localhost:3000",
+      "/filings": "http://localhost:3000",
     },
   },
 });

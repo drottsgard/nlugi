@@ -5,7 +5,7 @@ export async function getSummaries(tickers: string[]): Promise<CompanySummary[]>
   const params = new URLSearchParams();
   for (const ticker of tickers) params.append("ticker", ticker);
 
-  const response = await fetch(`/companies/summary?${params}`);
+  const response = await fetch(`/filings/summary?${params}`);
   if (!response.ok) throw new Error(`Could not load summaries for ${tickers.join(", ")} (HTTP ${response.status}).`);
 
   const data: unknown = await response.json();
@@ -15,4 +15,3 @@ export async function getSummaries(tickers: string[]): Promise<CompanySummary[]>
 
   return data.map(createCompanySummary);
 }
-
