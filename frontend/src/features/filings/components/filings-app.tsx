@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useFilingsQueries } from "../queries/use-filings-queries";
 import type { FilingSort } from "../services/filings";
 import styles from "./filings-app.module.css";
@@ -7,20 +7,19 @@ import styles from "./filings-app.module.css";
 export function FilingsApp() {
   const [{ ticker, form }, setSearch] = useState({ ticker: "", form: "" });
 
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setSearch({
+      ticker: String(fields.get("ticker") ?? "").trim().toUpperCase(),
+      form: String(fields.get("form") ?? "").trim().toUpperCase(),
+    });
+  }
+
   return (
     <main className={styles.page}>
       <h1>Company filings</h1>
-      <form
-        className={styles.controls}
-        onSubmit={(event) => {
-          event.preventDefault();
-          const fields = new FormData(event.currentTarget);
-          setSearch({
-            ticker: String(fields.get("ticker") ?? "").trim().toUpperCase(),
-            form: String(fields.get("form") ?? "").trim().toUpperCase(),
-          });
-        }}
-      >
+      <form className={styles.controls} onSubmit={handleSubmit}>
         <label htmlFor="ticker">Company ticker</label>
         <input
           id="ticker"
@@ -44,6 +43,23 @@ function FilingsList({ ticker, form }: { ticker: string; form: string }) {
   const [sort, setSort] = useState<FilingSort>("-filingDate");
   const query = useQuery(filingsQuery({ ticker, page, sort, form }));
 
+  function handleSortChange(event: ChangeEvent<HTMLSelectElement>) {
+    setSort(event.currentTarget.value === "filingDate" ? "filingDate" : "-filingDate");
+    setPage(1);
+  }
+
+  function handleFirstPage() {
+    setPage(1);
+  }
+
+  function handlePreviousPage() {
+    setPage(page - 1);
+  }
+
+  function handleNextPage() {
+    setPage(page + 1);
+  }
+
   if (query.isPending)
     return <p role="status">Loading filings for {ticker}…</p>;
   if (query.isError)
@@ -51,7 +67,7 @@ function FilingsList({ ticker, form }: { ticker: string; form: string }) {
       <p role="alert">
         Could not load filings for {ticker}: {query.error.message}
         {page > 1 && (
-          <button onClick={() => setPage(1)}>Back to first page</button>
+          <button onClick={handleFirstPage}>Back to first page</button>
         )}
       </p>
     );
@@ -63,13 +79,7 @@ function FilingsList({ ticker, form }: { ticker: string; form: string }) {
       <h2>{ticker} filings</h2>
       <label className={styles.controls}>
         Sort filings by filing date
-        <select
-          value={sort}
-          onChange={(event) => {
-            setSort(event.target.value === "filingDate" ? "filingDate" : "-filingDate");
-            setPage(1);
-          }}
-        >
+        <select value={sort} onChange={handleSortChange}>
           <option value="-filingDate">Newest first</option>
           <option value="filingDate">Oldest first</option>
         </select>
@@ -92,7 +102,7 @@ function FilingsList({ ticker, form }: { ticker: string; form: string }) {
       <nav className={styles.controls} aria-label="Filings pagination">
         <button
           disabled={query.isPlaceholderData || !query.data.hasPrevious}
-          onClick={() => setPage(page - 1)}
+          onClick={handlePreviousPage}
         >
           Previous
         </button>
@@ -101,7 +111,7 @@ function FilingsList({ ticker, form }: { ticker: string; form: string }) {
         </span>
         <button
           disabled={query.isPlaceholderData || !query.data.hasNext}
-          onClick={() => setPage(page + 1)}
+          onClick={handleNextPage}
         >
           Next
         </button>
