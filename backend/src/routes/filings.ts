@@ -17,13 +17,13 @@ const filing = t.Object({
 export const filings = new Elysia().get(
   "/companies/:ticker/filings",
   async ({ params, query, request, status }) => {
-    const { sort } = query;
+    const { sort, "filter[form]": form } = query;
 
     if (sort !== undefined && sort !== "filingDate" && sort !== "-filingDate") {
       return status(400, { errors: [{ status: "400", title: "Sort must be filingDate or -filingDate" }] });
     }
 
-    const response = await getFilings(params.ticker.toUpperCase(), sort);
+    const response = await getFilings(params.ticker.toUpperCase(), sort, form);
 
     if ("error" in response) {
       return status(response.error.type === "NOT_FOUND" ? 404 : 500, response);
@@ -37,6 +37,9 @@ export const filings = new Elysia().get(
     }),
     query: t.Object({
       ...paginationQuery.properties,
+      "filter[form]": t.Optional(t.String({
+        description: "Match a full SEC form type, such as 10-K or 10-K/A, ignoring case.",
+      })),
       sort: t.Optional(t.String({
         description: "Use filingDate for oldest first or -filingDate for newest first.",
       })),

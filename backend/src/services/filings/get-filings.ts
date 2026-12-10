@@ -15,6 +15,7 @@ interface ServiceResult<T> {
 export async function getFilings(
   ticker: string,
   sort?: "filingDate" | "-filingDate",
+  form?: string,
 ): Promise<ServiceError | ServiceResult<Filing[]>> {
   const sec = secClient();
   const companies = await sec.getCompanyTickers();
@@ -29,7 +30,11 @@ export async function getFilings(
   }
 
   const companySubmissions = await sec.getCompanySubmissions(company.cik_str);
-  const filings = mapFilings(companySubmissions.filings.recent, company.cik_str);
+  let filings = mapFilings(companySubmissions.filings.recent, company.cik_str);
+  if (form !== undefined) {
+    const formType = form.toUpperCase();
+    filings = filings.filter((filing) => filing.form.toUpperCase() === formType);
+  }
   if (sort) {
     const direction = sort === "-filingDate" ? -1 : 1;
     filings.sort((a, b) => direction * a.filingDate.localeCompare(b.filingDate));

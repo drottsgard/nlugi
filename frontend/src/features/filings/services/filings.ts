@@ -3,12 +3,21 @@ import { isFilingsResponseDTO } from "./filings.dto";
 
 export type FilingSort = "filingDate" | "-filingDate";
 
-export async function getFilings(
-  ticker: string,
-  page: number,
-  sort: FilingSort,
-): Promise<{ filings: Filing[]; hasPrevious: boolean; hasNext: boolean }> {
+export interface FilingsParams {
+  ticker: string;
+  page: number;
+  sort: FilingSort;
+  form?: string;
+}
+
+export async function getFilings({
+  ticker,
+  page,
+  sort,
+  form,
+}: FilingsParams): Promise<{ filings: Filing[]; hasPrevious: boolean; hasNext: boolean }> {
   const params = new URLSearchParams({ "page[number]": String(page), sort });
+  if (form) params.set("filter[form]", form);
   const response = await fetch(
     `/companies/${encodeURIComponent(ticker)}/filings?${params}`,
   );

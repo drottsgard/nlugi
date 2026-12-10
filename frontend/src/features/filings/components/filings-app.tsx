@@ -5,7 +5,7 @@ import type { FilingSort } from "../services/filings";
 import styles from "./filings-app.module.css";
 
 export function FilingsApp() {
-  const [ticker, setTicker] = useState("");
+  const [{ ticker, form }, setSearch] = useState({ ticker: "", form: "" });
 
   return (
     <main className={styles.page}>
@@ -14,9 +14,11 @@ export function FilingsApp() {
         className={styles.controls}
         onSubmit={(event) => {
           event.preventDefault();
-          const symbol = new FormData(event.currentTarget).get("ticker");
-          if (typeof symbol === "string")
-            setTicker(symbol.trim().toUpperCase());
+          const fields = new FormData(event.currentTarget);
+          setSearch({
+            ticker: String(fields.get("ticker") ?? "").trim().toUpperCase(),
+            form: String(fields.get("form") ?? "").trim().toUpperCase(),
+          });
         }}
       >
         <label htmlFor="ticker">Company ticker</label>
@@ -27,18 +29,20 @@ export function FilingsApp() {
           required
           pattern=".*\S.*"
         />
+        <label htmlFor="form">Form type (optional)</label>
+        <input id="form" name="form" placeholder="e.g. 10-K" />
         <button type="submit">View filings</button>
       </form>
-      {ticker && <FilingsList key={ticker} ticker={ticker} />}
+      {ticker && <FilingsList key={JSON.stringify([ticker, form])} ticker={ticker} form={form} />}
     </main>
   );
 }
 
-function FilingsList({ ticker }: { ticker: string }) {
+function FilingsList({ ticker, form }: { ticker: string; form: string }) {
   const { filingsQuery } = useFilingsQueries();
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState<FilingSort>("-filingDate");
-  const query = useQuery(filingsQuery(ticker, page, sort));
+  const query = useQuery(filingsQuery({ ticker, page, sort, form }));
 
   if (query.isPending)
     return <p role="status">Loading filings for {ticker}…</p>;
