@@ -2,6 +2,10 @@ import { Elysia, t } from "elysia";
 import { paginate, paginationQuery } from "../pagination";
 import { getFilings } from "../services/filings/getFilings";
 
+const serviceError = t.Object({
+  error: t.Object({ message: t.String(), type: t.String() }),
+});
+
 export const filings = new Elysia().get(
   "/companies/:ticker/filings",
   async ({ params, query, request, status }) => {
@@ -18,8 +22,30 @@ export const filings = new Elysia().get(
       ticker: t.String({ minLength: 1 }),
     }),
     query: paginationQuery,
+    response: {
+      200: t.Object({
+        data: t.Array(t.Object({
+          accessionNumber: t.String(),
+          filingDate: t.String(),
+          reportDate: t.String(),
+          form: t.String(),
+        })),
+        links: t.Object({
+          self: t.String(),
+          first: t.String(),
+          last: t.String(),
+          prev: t.Nullable(t.String()),
+          next: t.Nullable(t.String()),
+        }),
+      }),
+      400: t.Object({
+        errors: t.Array(t.Object({ status: t.Literal("400"), title: t.String() })),
+      }),
+      404: serviceError,
+      500: serviceError,
+    },
     error({ code, error, status }) {
-      if (code === "VALIDATION" && error.type !== "params") {
+      if (code === "VALIDATION" && error.type !== "params" && error.type !== "response") {
         return status(400, { errors: [{ status: "400", title: "Invalid pagination query" }] });
       }
     },
