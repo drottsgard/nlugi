@@ -1,9 +1,13 @@
 import { createFiling, type Filing } from "./filings.domain";
 import { isFilingsResponseDTO } from "./filings.dto";
 
-export async function getFilings(ticker: string): Promise<Filing[]> {
+export async function getFilings(
+  ticker: string,
+  page: number,
+): Promise<{ filings: Filing[]; hasPrevious: boolean; hasNext: boolean }> {
+  const params = new URLSearchParams({ "page[number]": String(page) });
   const response = await fetch(
-    `/companies/${encodeURIComponent(ticker)}/filings`,
+    `/companies/${encodeURIComponent(ticker)}/filings?${params}`,
   );
   if (!response.ok) {
     throw new Error(
@@ -16,5 +20,9 @@ export async function getFilings(ticker: string): Promise<Filing[]> {
     throw new Error(`Invalid filings response for ${ticker}`);
   }
 
-  return payload.data.map((dto) => createFiling(dto));
+  return {
+    filings: payload.data.map(createFiling),
+    hasPrevious: payload.links.prev !== null,
+    hasNext: payload.links.next !== null,
+  };
 }
